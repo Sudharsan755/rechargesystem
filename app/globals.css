@@ -1,0 +1,207 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: url('trai.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  
+}
+
+/* CENTER CONTAINER */
+.container {
+  max-width: 575px;
+  margin: 60px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  position: relative;
+  
+}
+
+/* HEADINGS */
+h1, h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* INPUT FIELDS */
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4facfe;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+button:hover {
+  background: #007bff;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+/* SECONDARY BUTTON */
+.secondary-btn {
+  background: #ccc;
+  color: #333;
+}
+
+.secondary-btn:hover {
+  background: #999;
+}
+
+/* PLAN CARD */
+.card {
+  background: #f9f9f9;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* DASHBOARD HEADER */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* USER INFO */
+.user-info {
+  background: #eef6ff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* HISTORY ITEM */
+.history-item {
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border-left: 5px solid #4facfe;
+}
+
+/* NAV BUTTON (top right) */
+.nav-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* SMALL TEXT */
+p {
+  margin: 5px 0;
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  gap: 25px;
+  margin-top: 20px;
+  justify-content: center;   /* horizontal center */
+  align-items: center; 
+}
+
+.card {
+  width: 160px;        /* fixed width */
+  height: 160px;       /* fixed height */
+  background: white;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15 px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden; /* important for bg */
+  
+}
+
+.card img {
+  width: 77px;
+  height: 77px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.card button {
+  background: rgba(77, 163, 255, 0.9);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #2d8cf0;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 220px); /* 2 columns */
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.plan-card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+button {
+  margin: 5px;
+}
+
+hr {
+  margin: 15px 0;
+  border: 0.5px solid #ddd;
+}
+
+input:focus {
+  outline: none;
+  border: 1px solid #4facfe;
+}
+
+.plan-card button {
+  margin-top: 10px;
+}
+.plans-grid button {
+  width: 200px;
+  height: 60px;
+  font-size: 16px;
+}
