@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function RechargePage() {
+function RechargeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -35,7 +35,17 @@ export default function RechargePage() {
       return;
     }
 
-    const user = JSON.parse(storedUser);
+    let user;
+
+    try {
+      user = JSON.parse(storedUser);
+    } catch (error) {
+      console.error("Invalid user data:", error);
+      alert("Invalid user session");
+      localStorage.removeItem("user");
+      router.push("/login");
+      return;
+    }
 
     if (!user.phone) {
       alert("User phone missing");
@@ -67,7 +77,9 @@ export default function RechargePage() {
         });
 
         if (!res.ok) {
-          throw new Error("Failed to save recharge");
+          const errorText = await res.text();
+          console.error("Recharge API error:", errorText);
+          throw new Error(`Failed to save recharge: ${errorText}`);
         }
 
         alert("Recharge Successful ✅");
@@ -90,7 +102,9 @@ export default function RechargePage() {
         placeholder="Enter Mobile Number"
         value={mobile}
         maxLength={10}
-        onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
+        onChange={(e) =>
+          setMobile(e.target.value.replace(/\D/g, ""))
+        }
       />
 
       <input value={operator} readOnly />
@@ -108,7 +122,9 @@ export default function RechargePage() {
         <option value="Net Banking">Net Banking</option>
       </select>
 
-      {paymentMethod === "UPI" && <input placeholder="Enter UPI ID" />}
+      {paymentMethod === "UPI" && (
+        <input placeholder="Enter UPI ID" />
+      )}
 
       {paymentMethod === "Card" && (
         <>
@@ -119,7 +135,9 @@ export default function RechargePage() {
               e.target.value = e.target.value.replace(/\D/g, "");
             }}
           />
+
           <input placeholder="Expiry (MM/YYYY)" />
+
           <input
             placeholder="CVV"
             maxLength={3}
@@ -144,5 +162,13 @@ export default function RechargePage() {
         {processing ? "Processing..." : "Pay Now"}
       </button>
     </div>
+  );
+}
+
+export default function RechargePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RechargeContent />
+    </Suspense>
   );
 }
