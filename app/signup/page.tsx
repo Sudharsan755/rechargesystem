@@ -24,7 +24,7 @@ export default function Signup() {
 
     // Save to localStorage (db.json database)
     try{
-      await axios.post ("http://localhost:4000/users",{
+      await axios.post ("/api/users",{
         name,phone,password
       });
 

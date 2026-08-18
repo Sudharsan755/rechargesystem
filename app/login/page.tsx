@@ -34,8 +34,8 @@ export default function Login() {
 
 
     try {
-      // ✅ GET users from db.json
-      const res = await axios.get("http://localhost:4000/users");
+      // ✅ GET users from our Next.js API → JSONBin
+      const res = await axios.get("/api/users");
       const users = res.data;
 
       // ✅ find matching user
@@ -57,7 +57,7 @@ export default function Login() {
         alert("Invalid credentials or User not found");
       }
     } catch (error) {
-      alert("Server error. Make sure json-server is running");
+      alert("Server error. Please try again");
     }
   };
 

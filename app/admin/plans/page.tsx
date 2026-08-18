@@ -15,7 +15,7 @@ export default function Plans() {
 
   // ✅ FETCH PLANS
   const fetchPlans = async () => {
-    const res = await axios.get("http://localhost:4000/plans");
+    const res = await axios.get("/api/plans");
     setPlans(res.data);
   };
 
@@ -32,7 +32,7 @@ export default function Plans() {
 
     if (editId) {
       // ✏️ UPDATE
-      await axios.put(`http://localhost:4000/plans/${editId}`, {
+      await axios.put(`/api/plans/${editId}`, {
         operator,
         price: Number(price),
         data,
@@ -41,7 +41,7 @@ export default function Plans() {
       alert("Plan updated");
     } else {
       // ➕ ADD
-      await axios.post("http://localhost:4000/plans", {
+      await axios.post("/api/plans", {
         operator,
         price: Number(price),
         data,
@@ -71,7 +71,7 @@ export default function Plans() {
 
   // ❌ DELETE
   const handleDelete = async (id: number) => {
-    await axios.delete(`http://localhost:4000/plans/${id}`);
+    await axios.delete(`/api/plans/${id}`);
     fetchPlans();
   };
 

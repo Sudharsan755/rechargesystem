@@ -21,7 +21,7 @@ export default function History() {
 
     const phoneStr = String(parsedUser.phone).trim();
 
-    fetch(`http://localhost:4000/recharges?userPhone=${phoneStr}`)
+    fetch(`/api/recharges?userPhone=${phoneStr}`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {

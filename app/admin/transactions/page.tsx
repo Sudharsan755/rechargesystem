@@ -8,7 +8,7 @@ export default function Transactions() {
 
   // ✅ FETCH FROM API (FIXED)
   useEffect(() => {
-    fetch("http://localhost:4000/recharges")
+    fetch("/api/recharges")
       .then((res) => res.json())
       .then((result) => {
         if (Array.isArray(result)) {

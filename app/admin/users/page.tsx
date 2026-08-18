@@ -12,7 +12,7 @@ export default function Users() {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:4000/users");
+      const res = await axios.get("/api/users");
       setUsers(res.data);
     } catch (error) {
       alert("Error fetching users");

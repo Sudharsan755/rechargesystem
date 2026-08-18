@@ -23,7 +23,7 @@ export default function OperatorPlans() {
 
   // ✅ FETCH FROM db.json
   useEffect(() => {
-    fetch("http://localhost:4000/plans")
+    fetch("/api/plans")
       .then((res) => res.json())
       .then((data) => setPlans(data))
       .catch(() => alert("Error loading plans"));

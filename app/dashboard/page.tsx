@@ -28,7 +28,7 @@ export default function Dashboard() {
 
   setUser(parsedUser);
 
- fetch("http://localhost:4000/recharges")
+ fetch("/api/recharges")
   .then((res) => res.json())
   .then((data) => {
     console.log("All Data:", data);
